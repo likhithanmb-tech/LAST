@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>document</title>
+</head>
+<body>
+    <div class="box">
+    <h1>Exam Predictor</h1>
+    <input type="text" name="" id="name" placeholder="Enter Your name">
+    <p id="result"></p>
+    <button onclick = "exam()">result</button>
+    
+    </div>
+    <script>
+        function exam(){
+            var name = document.getElementById("name").value;
+            var marks = Math.floor(Math.random()*101);
+            var resultText = "";
+            var resultClass = "";
+
+            if(marks<35){
+                resultText = name + "has FAILED the exam";
+                resultClass = "fail";
+            }else{
+                resultClass = "pass";
+
+                if(marks>=75){
+                   resultText = name + "has PASSED with Distinction";
+                }
+                else if(marks>=60){
+                    resultText = name + "has PASSED with First Class";
+                }
+                else if(marks>=50){
+                    resultText = name + "has PASSED with Second Class";
+                }
+                else{
+            
+                    resultText = name + "PASSED(Just Pass)";
+                }
+            }
+        var resultPara = document.getElementById("result");
+        resultPara.innerHTML = resultText;
+        resultPara.className = resultClass;
+    }
+
+        
+    </script>
+    <style>
+        .div{
+        background-color:white;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        text-align: center;
+}
+        .box
+        {
+            height: 200px;
+            width: 400px;
+            padding: 5px;
+            margin: 5px;
+            box-shadow: 2px 1px 10px palegreen;
+           background-color: paleturquoise; 
+           justify-content: center;
+           align-items: center;
+           text-align: center;
+        }
+        body{
+            justify-content: center;
+            display: flex;
+            align-items: center;
+            background-color: bisque;
+        }
+        .pass{
+            color: green;
+        }
+        .fail{
+            color: red;
+        }
+    </style>
+</body>
+</html>
